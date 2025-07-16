@@ -1,0 +1,35 @@
+* {
+  box-sizing: border-box;
+}
+
+html,
+body {
+  height: 100%;
+}
+
+body {
+  margin: 0;
+  padding: 0;
+  position: relative;
+}
+
+#map {
+  height: 100dvh;
+  margin: 0 auto;
+}
+
+#video {
+  background: black;
+  color: white;
+  display: none;
+  position: fixed;
+  right: 1em;
+  bottom: 2rem;
+  max-width: 40dvw;
+  z-index: 400;
+}
+
+#video-info {
+  font-weight: bold;
+  padding: 0.5rem 1em;
+}

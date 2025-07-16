@@ -95,20 +95,32 @@ const shipMarkers = ships.map((ship, i) =>
     .bindPopup(shipPopupContent(i))
 );
 
+const videoContainer = document.getElementById("video");
+const videoFrameContainer = document.getElementById("video-frame");
+const videoInfoContainer = document.getElementById("video-info");
+
 function playVideo(shipIndex) {
   const ship = ships[shipIndex];
-  console.log("play video", ship.video);
 
-  // Embed a YouTube video in the placeholder.
-  const videoContainer = document.getElementById("video");
   if (videoContainer) {
+    // Show the video container.
     videoContainer.style.display = "block";
 
+    // Update the information.
+    videoInfoContainer.innerHTML = ship.name;
+
+    // Embed a YouTube video.
     const playerFrame = document.createElement("IFRAME");
     playerFrame.setAttribute("allowFullScreen", "");
     playerFrame.setAttribute("frameborder", 0);
     playerFrame.src = `${ship.video}?autoplay=1`;
 
-    videoContainer.replaceChildren(playerFrame);
+    videoFrameContainer.replaceChildren(playerFrame);
   }
+}
+
+function closeVideo() {
+  // Hide the video container.
+  videoContainer.style.display = 'none';
+  videoFrameContainer.replaceChildren();
 }

@@ -10,42 +10,22 @@
       integrity="sha256-p4NxAoJBhIIN+hmNHrzRCf9tD/miZyoHS5obTRR9BMY="
       crossorigin=""
     />
+    <link rel="stylesheet" href="./style.css" />
     <script
       src="https://unpkg.com/leaflet@1.9.4/dist/leaflet.js"
       integrity="sha256-20nQCchB9co0qIjJZRGuk2/Z9VM+kNiyxNV1lvTlZBo="
       crossorigin=""
     ></script>
-    <style>
-      * {
-        box-sizing: border-box;
-      }
-      html,
-      body {
-        height: 100%;
-      }
-      body {
-        margin: 0;
-        padding: 0;
-        position: relative;
-      }
-      #map {
-        height: 100dvh;
-        margin: 0 auto;
-      }
-      #video {
-        background: black;
-        display: none;
-        position: fixed;
-        right: 1em;
-        bottom: 2rem;
-        max-width: 40dvw; 
-        z-index: 400;
-      }
-    </style>
   </head>
   <body>
     <div id="map"></div>
-    <div id="video"></div>
+    <aside id="video">
+      <button type="button" onclick="closeVideo()">&times;</button>
+      <div id="video-frame">
+        <!-- Where the video goes. -->
+      </div>
+      <p id="video-info"></p>
+    </div>
     <script src="script.js"></script>
   </body>
 </html>
