@@ -1,0 +1,6 @@
+For the final stage, we are asking shortlisted candidates to provide a few code and visual examples showing;
+
+An example coded query to a sample database (10 fake points made up) of GPS points, showing how you would query and place pins on a map to show vessel tracks
+Display the speed of the vessel (speed vs. time) if a point is clicked (this can be example code)
+If a point is clicked, display a video from that point in any way you like (this can be example code)
+Provide an example RESTFul API call (a fake call just to show how you would like to query an API for data, not writing an actual API)
