@@ -1,3 +1,7 @@
+const videoContainer = document.getElementById("video");
+const videoFrameContainer = document.getElementById("video-frame");
+const videoInfoContainer = document.getElementById("video-info");
+
 const ships = [
   // Provided by ChatGPT.
   {
@@ -62,51 +66,58 @@ const ships = [
   }, // Closer to the Azores
 ];
 
-// Create the map.
-const startingCoordinate =
-  ships[Math.floor(Math.random() * ships.length)].coords;
-const map = L.map("map").setView(startingCoordinate, 3);
+function createMap(ships) {
+  // Use a random ship's coordinates as the initial focal point.
+  const startingCoordinate =
+    ships[Math.floor(Math.random() * ships.length)].coords;
+  const map = L.map("map", { minZoom: 3, maxZoom: 10 }).setView(
+    startingCoordinate,
+    3
+  );
 
-// Use OpenStreetMap's tile layer.
-L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
-  attribution:
-    '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
-}).addTo(map);
+  // Use OpenStreetMap's tile layer.
+  L.tileLayer("https://tile.openstreetmap.org/{z}/{x}/{y}.png", {
+    attribution:
+      '&copy; <a href="https://www.openstreetmap.org/copyright">OpenStreetMap</a> contributors',
+  }).addTo(map);
 
-// Add markers to the map.
-const shipIcon = L.icon({
-  iconUrl: "./ship.png", // https://www.flaticon.com/free-icons/boat
-  iconSize: [24, 24], // size of the icon
-  iconAnchor: [12, 24], // point of the icon which will correspond to marker's location
-  popupAnchor: [0, -24], // point from which the popup should open relative to the iconAnchor
-});
+  // Defining a custom icon to use for markers.
+  const shipIcon = L.icon({
+    iconUrl: "./ship.png", // https://www.flaticon.com/free-icons/boat
+    iconSize: [24, 24], // size of the icon
+    iconAnchor: [12, 24], // point of the icon which will correspond to marker's location
+    popupAnchor: [0, -24], // point from which the popup should open relative to the iconAnchor
+  });
+
+  // Add markers representing ships to the map.
+  ships.map((ship, i) =>
+    L.marker(ship.coords, { icon: shipIcon })
+      .addTo(map)
+      .bindPopup(shipPopupContent(i))
+  );
+}
 
 /**
  * Returns the popup content to display for the specified ship, as HTML.
  */
 function shipPopupContent(shipIndex) {
   const ship = ships[shipIndex];
-  return `<b>${ship.name}</b><br>` +
+  return (
+    `<b>${ship.name}</b><br>` +
     `<small>Current speed: ${ship.speed} knots</small><br>` +
-    `<button class="btn btn-sm btn-info mt-2" onclick="playVideo(${shipIndex})">Play video</button>`;
+    `<button class="btn btn-sm btn-info mt-2" onclick="playVideo(${shipIndex})">Play video</button>`
+  );
 }
 
-const shipMarkers = ships.map((ship, i) =>
-  L.marker(ship.coords, { icon: shipIcon })
-    .addTo(map)
-    .bindPopup(shipPopupContent(i))
-);
-
-const videoContainer = document.getElementById("video");
-const videoFrameContainer = document.getElementById("video-frame");
-const videoInfoContainer = document.getElementById("video-info");
-
+/**
+ * Play the video for the respective ship.
+ */
 function playVideo(shipIndex) {
   const ship = ships[shipIndex];
 
   if (videoContainer) {
     // Show the video container.
-    videoContainer.classList.add('visible');
+    videoContainer.classList.add("visible");
 
     // Update the information.
     videoInfoContainer.innerHTML = ship.name;
@@ -121,8 +132,13 @@ function playVideo(shipIndex) {
   }
 }
 
+/**
+ * Hide the video container, removing the embedded video.
+ */
 function closeVideo() {
-  // Hide the video container.
-  videoContainer.classList.remove('visible');
+  videoContainer.classList.remove("visible");
   videoFrameContainer.replaceChildren();
 }
+
+// Begin!
+(() => createMap(ships))();
