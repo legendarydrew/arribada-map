@@ -20,16 +20,20 @@ body {
 
 #video {
   background: black;
+  border-radius: 0.25rem;
   color: white;
   display: none;
   position: fixed;
   right: 1em;
   bottom: 2rem;
-  max-width: 40dvw;
+  width: 35dvw;
   z-index: 400;
 }
-
-#video-info {
-  font-weight: bold;
-  padding: 0.5rem 1em;
+#video iframe {
+    aspect-ratio: 16/9;
+    width: 100%;
+}
+#video.visible {
+    display: flex;
+    flex-direction: column;
 }

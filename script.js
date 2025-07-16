@@ -86,7 +86,9 @@ const shipIcon = L.icon({
  */
 function shipPopupContent(shipIndex) {
   const ship = ships[shipIndex];
-  return `<b>${ship.name}</b><br><small>Current speed: ${ship.speed} knots</small><button onclick="playVideo(${shipIndex})">Video</button>`;
+  return `<b>${ship.name}</b><br>` +
+    `<small>Current speed: ${ship.speed} knots</small><br>` +
+    `<button class="btn btn-sm btn-info mt-2" onclick="playVideo(${shipIndex})">Play video</button>`;
 }
 
 const shipMarkers = ships.map((ship, i) =>
@@ -104,7 +106,7 @@ function playVideo(shipIndex) {
 
   if (videoContainer) {
     // Show the video container.
-    videoContainer.style.display = "block";
+    videoContainer.classList.add('visible');
 
     // Update the information.
     videoInfoContainer.innerHTML = ship.name;
@@ -121,6 +123,6 @@ function playVideo(shipIndex) {
 
 function closeVideo() {
   // Hide the video container.
-  videoContainer.style.display = 'none';
+  videoContainer.classList.remove('visible');
   videoFrameContainer.replaceChildren();
 }
