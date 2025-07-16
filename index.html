@@ -26,15 +26,26 @@
       body {
         margin: 0;
         padding: 0;
+        position: relative;
       }
       #map {
         height: 100dvh;
         margin: 0 auto;
       }
+      #video {
+        background: black;
+        display: none;
+        position: fixed;
+        right: 1em;
+        bottom: 2rem;
+        max-width: 40dvw; 
+        z-index: 400;
+      }
     </style>
   </head>
   <body>
     <div id="map"></div>
+    <div id="video"></div>
     <script src="script.js"></script>
   </body>
 </html>
