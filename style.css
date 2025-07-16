@@ -37,3 +37,10 @@ body {
     display: flex;
     flex-direction: column;
 }
+
+#rest-button {
+  position: fixed;
+  left: 1em;
+  bottom: 2rem;
+  z-index: 400;
+}

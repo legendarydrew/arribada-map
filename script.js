@@ -1,6 +1,7 @@
 const videoContainer = document.getElementById("video");
 const videoFrameContainer = document.getElementById("video-frame");
 const videoInfoContainer = document.getElementById("video-info");
+const restButton = document.getElementById("rest-button");
 
 const ships = [
   // Provided by ChatGPT.
@@ -138,6 +139,19 @@ function playVideo(shipIndex) {
 function closeVideo() {
   videoContainer.classList.remove("visible");
   videoFrameContainer.replaceChildren();
+}
+
+/**
+ * A function for demonstrating an API request.
+ */
+function makeRESTRequest() {
+  restButton.setAttribute('disabled', ""); 
+  fetch("https://jsonplaceholder.typicode.com/todos/" + (Math.floor(Math.random() * 100) + 1))
+    .then((response) => response.json())
+    .then((json) => {
+      alert(`Today's codeword: ${json.title}`);
+      restButton.removeAttribute("disabled");
+    });
 }
 
 // Begin!
