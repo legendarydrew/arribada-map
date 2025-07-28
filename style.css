@@ -38,6 +38,13 @@ body {
     flex-direction: column;
 }
 
+#update-button {
+  position: fixed;
+  left: 1em;
+  bottom: 5rem;
+  z-index: 400;
+}
+
 #rest-button {
   position: fixed;
   left: 1em;
