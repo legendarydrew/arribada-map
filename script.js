@@ -1,3 +1,8 @@
+
+/**
+ * arribada-map
+ * Originally written by Drew Maughan (2025).
+ */
 const videoContainer = document.getElementById("video");
 const videoFrameContainer = document.getElementById("video-frame");
 const videoInfoContainer = document.getElementById("video-info");
